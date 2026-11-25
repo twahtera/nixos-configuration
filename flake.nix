@@ -23,10 +23,7 @@
       modules = [
         ./furikawari/configuration.nix
         ./common.nix
-        home-manager.nixosModules.home-manager
-        {
-          home-manager.users.twah = import ./home.nix {username = "twah";};
-        }
+        ./home.nix
       ];
     };
 
@@ -35,10 +32,7 @@
       modules = [
         ./sabaki/configuration.nix
         ./common.nix
-        home-manager.nixosModules.home-manager
-        {
-          home-manager.users.ent = import ./home.nix {username = "ent";};
-        }
+        ./home.nix
       ];
     };
     
@@ -50,10 +44,7 @@
         ./common.nix
         inputs.microvm.nixosModules.host
         ./modules/claude-sandbox.nix
-        home-manager.nixosModules.home-manager
-        {
-          home-manager.users.ent = import ./home.nix {username = "ent";};
-        }
+        ./home.nix
         ./modules/no-screen-blank-on-fullscreen.nix
       ];
     };

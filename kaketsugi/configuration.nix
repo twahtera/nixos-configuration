@@ -10,6 +10,8 @@
       ./scarlett2i2-pulse.nix
     ];
 
+  my.userName = "ent";
+
   boot.loader.grub = {
     configurationLimit = 8;
     useOSProber = true;
