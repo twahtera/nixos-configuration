@@ -54,6 +54,7 @@
         {
           home-manager.users.ent = import ./home.nix {username = "ent";};
         }
+        ./modules/no-screen-blank-on-fullscreen.nix
       ];
     };
   };
