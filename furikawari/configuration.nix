@@ -10,6 +10,17 @@
       ./hardware-configuration.nix
     ];
 
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      gtk3 glib dbus dbus-glib nss nspr alsa-lib atk cairo pango
+      gdk-pixbuf freetype fontconfig libxkbcommon
+      xorg.libX11 xorg.libXext xorg.libXcomposite xorg.libXdamage
+      xorg.libXfixes xorg.libXrandr xorg.libXrender xorg.libXtst
+      xorg.libxcb libdrm mesa stdenv.cc.cc.lib
+    ];
+  };
+
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -34,7 +45,9 @@
   services.xserver = {
     deviceSection = ''Option "TearFree" "true"''; # For amdgpu.
   };
-  
+
+  services.mullvad-vpn.enable = true;
+
   security.polkit.enable = true;
   programs.dconf.enable = true;
   hardware.bluetooth.enable = true;
