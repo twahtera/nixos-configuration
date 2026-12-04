@@ -132,24 +132,19 @@
       pkgs.xkill
       pkgs.xmodmap
       pkgs.xsettingsd
-      # (pkgs.yt-dlp.overrideAttrs (oldAttrs: rec {
-      #   version = "2026.08.19";
-      #   src = pkgs.fetchFromGitHub {
-      #     owner = "yt-dlp";
-      #     repo = "yt-dlp";
-      #     tag = version;
-      #     sha256 = "sha256-BM5ZeGTmHq+1xH6G/zsuCtjLgYgfRA11ya0zIHK5p4g=";
-      #   };
-      # }))
-      pkgs.yt-dlp
+      (pkgs.yt-dlp.overrideAttrs (oldAttrs: rec {
+        version = "2026.11.23";
+        src = pkgs.fetchFromGitHub {
+          owner = "yt-dlp";
+          repo = "yt-dlp";
+          tag = version;
+          sha256 = "sha256-BpxnzY9GOs9sTv/ZWAwYiiJS7VfaMtp5HHOtXDAGgc0=";
+        };
+      }))
+      #pkgs.yt-dlp
       #pkgs.zotero
       pkgs.zlib
     ];
-
-    programs.vscode = {
-      enable = true;
-      package = pkgs.vscode.fhs;
-    };
 
     # Configure cursor theme and size
     home.pointerCursor = {
