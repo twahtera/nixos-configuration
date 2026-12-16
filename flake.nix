@@ -19,6 +19,7 @@
   outputs = { self, nixpkgs, home-manager, ... }@inputs: {
 
     nixosConfigurations.furikawari = nixpkgs.lib.nixosSystem {
+      specialArgs = { inherit inputs; };
       system = "x86_64-GNU/Linux";
       modules = [
         ./furikawari/configuration.nix
@@ -28,6 +29,7 @@
     };
 
     nixosConfigurations.sabaki = nixpkgs.lib.nixosSystem {
+      specialArgs = { inherit inputs; };
       system = "x86_64-GNU/Linux";
       modules = [
         ./sabaki/configuration.nix
